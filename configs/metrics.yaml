@@ -1,0 +1,144 @@
+# =========================================================
+# KPI 定義（dim_metric の元。要件定義書 4.2）
+# ---------------------------------------------------------
+# - KPI はすべて原データ項目（bank_financial_panel の列）から再計算する
+# - numerator / denominator は項目IDのリスト。先頭に "-" を付けると減算
+# - denominator_avg: true は期首・期末の単純平均 avg(X) = (X_{t-1} + X_t) / 2
+# - numerator_fallback: 分子の項目が欠損のときに使う代替（使った場合は fallback フラグを立てる）
+# - type: ratio（既定） / growth（前年比） / log（自然対数） / item（原データ項目をそのまま）
+# =========================================================
+metrics:
+  roe:
+    name: ROE
+    category: 収益性
+    unit: ratio
+    numerator: [net_income]
+    denominator: [net_assets]
+    denominator_avg: true
+    note: 単体は株主資本でなく純資産。評価差額金の変動でぶれるため roe_shareholders も併記
+  roe_shareholders:
+    name: ROE（株主資本ベース）
+    category: 収益性
+    unit: ratio
+    numerator: [net_income]
+    denominator: [shareholders_equity]
+    denominator_avg: true
+  roa:
+    name: ROA
+    category: 収益性
+    unit: ratio
+    numerator: [net_income]
+    denominator: [total_assets]
+    denominator_avg: true
+  nim_proxy:
+    name: NIM（簡易）
+    category: 収益性
+    unit: ratio
+    numerator: [nii]
+    denominator: [loans, securities, cash_due]
+    denominator_avg: true
+    note: 運用資産の代理（期末残の平均）。平残ベースのNIMとは一致しない
+  core_roa:
+    name: コア業務純益率
+    category: 収益性
+    unit: ratio
+    numerator: [core_op_profit_ex_it]
+    numerator_fallback: [core_op_profit]
+    denominator: [total_assets]
+    denominator_avg: true
+    note: 投資信託解約損益は全銀協の各行別表に無いため、IR値が無い年はコア業務純益で代替（fallback=true）
+  ohr:
+    name: OHR
+    category: 効率性
+    unit: ratio
+    numerator: [expenses]
+    denominator: [gross_op_profit]
+  core_ohr:
+    name: コアOHR
+    category: 効率性
+    unit: ratio
+    numerator: [expenses]
+    denominator: [gross_op_profit, -bond_gains]
+    note: 債券売買損益の影響を除いた効率性
+  gp_per_employee:
+    name: 従業員当たり業務粗利益
+    category: 効率性
+    unit: 百万円/人
+    numerator: [gross_op_profit]
+    denominator: [employees]
+    denominator_avg: true
+  fee_ratio:
+    name: 役務利益比率
+    category: 事業構造
+    unit: ratio
+    numerator: [fee_income_net, trust_fees]
+    denominator: [gross_op_profit]
+    note: 信託報酬を含む定義（要件 2.6・4.2）
+  ldr:
+    name: 預貸率
+    category: 事業構造
+    unit: ratio
+    numerator: [loans]
+    denominator: [deposits, ncd]
+  sec_ratio:
+    name: 有価証券比率
+    category: 事業構造
+    unit: ratio
+    numerator: [securities]
+    denominator: [total_assets]
+  cash_ratio:
+    name: 現金預け金比率
+    category: 事業構造
+    unit: ratio
+    numerator: [cash_due]
+    denominator: [total_assets]
+  deposit_growth:
+    name: 預金成長率
+    category: 成長性
+    unit: ratio
+    type: growth
+    item: deposits
+    note: 合併年はプロフォーマ系列で計算
+  loan_growth:
+    name: 貸出金成長率
+    category: 成長性
+    unit: ratio
+    type: growth
+    item: loans
+  credit_cost_ratio:
+    name: 与信費用率
+    category: 健全性
+    unit: ratio
+    numerator: [credit_cost]
+    denominator: [loans]
+    denominator_avg: true
+    note: credit_cost はIR値（S6）を優先、無ければ全銀協からの近似値
+  npl_ratio:
+    name: 不良債権比率
+    category: 健全性
+    unit: ratio
+    type: item
+    item: npl_ratio
+  capital_ratio:
+    name: 自己資本比率
+    category: 健全性
+    unit: ratio
+    type: item
+    item: capital_ratio
+    note: 国内基準と国際統一基準で算式が違う。basis を確認してから比較する
+  log_assets:
+    name: 規模（ln 総資産）
+    category: 規模
+    unit: log(百万円)
+    type: log
+    item: total_assets
+
+# 外れ値フラグ（要件 4.3）：年度ごとの横断で |z| > 4 または IQR の3倍超
+outlier:
+  z_threshold: 4.0
+  iqr_multiplier: 3.0
+
+# 範囲チェック（要件 4.4-5）
+range_checks:
+  ohr: [0.2, 1.5]
+  capital_ratio: [0.04, 0.30]

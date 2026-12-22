@@ -1,0 +1,104 @@
+# =========================================================
+# L3（グループ最上位の連結）と L2（銀行連結の補完）の EDINET 提出元
+# ---------------------------------------------------------
+# - L3 は「その年度のグループ最上位の会社」の有価証券報告書から取る
+#   持株会社が無い上場銀行は銀行自身、途中で持株会社化した行は期間で提出元を切り替える
+# - fy_from / fy_to は年度（4月始まり。FY2025 = 2026年3月期）。null は制限なし
+# - L2 は HD 傘下で自ら有報を出している銀行（任意の補完。全銀協の連結表が主ソース）
+# - EDINET の10年制約で FY2015 の有報は取得できない。FY2016 の有報の「前期」値で補う
+#   （group_financial_panel の from_prior_report = true）
+# =========================================================
+l3_groups:
+  - group_id: MUFG_G
+    name: 三菱UFJフィナンシャル・グループ
+    peer_group: G1
+    filers:
+      - {edinet_code: E03606, fy_from: null, fy_to: null}
+  - group_id: SMFG_G
+    name: 三井住友フィナンシャルグループ
+    peer_group: G1
+    filers:
+      - {edinet_code: E03614, fy_from: null, fy_to: null}
+  - group_id: MIZUHO_G
+    name: みずほフィナンシャルグループ
+    peer_group: G1
+    filers:
+      - {edinet_code: E03615, fy_from: null, fy_to: null}
+  - group_id: RESONA_G
+    name: りそなホールディングス
+    peer_group: G2
+    filers:
+      - {edinet_code: E03610, fy_from: null, fy_to: null}
+  - group_id: SMTG_G
+    name: 三井住友トラストグループ
+    peer_group: G5
+    filers:
+      - {edinet_code: E03611, fy_from: null, fy_to: null}
+  - group_id: YOKOHAMA_G
+    name: 横浜フィナンシャルグループ（旧コンコルディア・フィナンシャルグループ）
+    peer_group: G3
+    filers:
+      - {edinet_code: E32022, fy_from: 2016, fy_to: null}   # 2016年4月設立。FY2015 以前は横浜銀行（未取得）
+  - group_id: CHIBA_G
+    name: 千葉銀行
+    peer_group: G3
+    filers:
+      - {edinet_code: E03556, fy_from: null, fy_to: 2026}   # 2027年4月 ちばFG 設立予定
+  - group_id: FUKUOKA_G
+    name: ふくおかフィナンシャルグループ
+    peer_group: G3
+    filers:
+      - {edinet_code: E03624, fy_from: null, fy_to: null}
+  - group_id: SHIZUOKA_G
+    name: しずおかフィナンシャルグループ（FY2021 まで静岡銀行）
+    peer_group: G3
+    filers:
+      - {edinet_code: E03570, fy_from: null, fy_to: 2021}
+      - {edinet_code: E37777, fy_from: 2022, fy_to: null}   # 2022年10月 持株会社化
+  - group_id: GUNMA_G
+    name: 群馬銀行
+    peer_group: G3
+    filers:
+      - {edinet_code: E03554, fy_from: null, fy_to: 2026}   # 2027年4月 群馬新潟FG 傘下予定
+  - group_id: HACHIJUNI_G
+    name: 八十二長野銀行（FY2024 まで八十二銀行）
+    peer_group: G3
+    filers:
+      - {edinet_code: E03563, fy_from: null, fy_to: null}
+  - group_id: KYOTO_G
+    name: 京都フィナンシャルグループ（FY2022 まで京都銀行）
+    peer_group: G3
+    filers:
+      - {edinet_code: E03576, fy_from: null, fy_to: 2022}
+      - {edinet_code: E38714, fy_from: 2023, fy_to: null}   # 2023年10月 持株会社化
+  - group_id: NORTH_PACIFIC_G
+    name: 北洋銀行
+    peer_group: G4
+    filers:
+      - {edinet_code: E03632, fy_from: null, fy_to: null}
+  - group_id: NAGOYA_G
+    name: 名古屋銀行
+    peer_group: G4
+    filers:
+      - {edinet_code: E03652, fy_from: null, fy_to: null}
+  - group_id: TOKYO_STAR_G
+    name: 東京スター銀行（非上場）
+    peer_group: G4
+    filers:
+      - {edinet_code: E03619, fy_from: null, fy_to: null}
+  - group_id: AOZORA_G
+    name: あおぞら銀行
+    peer_group: G5
+    filers:
+      - {edinet_code: E03531, fy_from: null, fy_to: null}
+
+# L2: HD 傘下で自ら有報を出している銀行（bank_id は banks.yaml の銀行）
+l2_banks:
+  - {bank_id: MUFG_BK, edinet_code: E03533}
+  - {bank_id: SMBC_BK, edinet_code: E03617}
+  - {bank_id: MIZUHO_BK, edinet_code: E03532}
+  - {bank_id: RESONA_BK, edinet_code: E03538}
+  - {bank_id: SAITAMA_RESONA_BK, edinet_code: E03625}
+  - {bank_id: YOKOHAMA_BK, edinet_code: E03559}
+  - {bank_id: FUKUOKA_BK, edinet_code: E03591}
+  - {bank_id: SMTB_BK, edinet_code: E03627}

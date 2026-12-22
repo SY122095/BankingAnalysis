@@ -1,0 +1,45 @@
+# =========================================================
+# S2 日本銀行 時系列統計データ検索サイトAPI の取得対象
+# ---------------------------------------------------------
+# - 系列コードは getMetadata の結果で確定させる（00_data_collect.ipynb の S2 セクションで候補を表示）
+# - code にDB名を付けない。1リクエストは同一頻度の系列のみ
+# - codes: all はDB内の全系列を頻度ごとに分けて取得する（系列数の多い短観 CO では使わない）
+# - startDate の形式は頻度に依存する（月次は YYYYMM。マニュアル例では日次の FM01 も YYYYMM）
+#   【要確認】四半期の形式は API利用マニュアルで確認すること
+# =========================================================
+start_date:
+  daily: "201504"
+  monthly: "201504"
+  quarterly: "2015"     # 【要確認】
+end_date: null          # null = 最新まで
+
+# メタデータを取得して候補を表示するDB
+metadata_dbs: [FM01, IR01, IR02, IR03, IR04]
+
+# 系列名で候補を探すキーワード（正規表現可）
+search_keywords:
+  FM01: "無担保コール"
+  IR02: "普通預金"
+  IR03: "定期預金"
+  IR04: "貸出約定平均金利"
+
+series:
+  - db: FM01            # 無担保コールO/N物レート（政策金利の実勢値）
+    frequency: daily
+    codes: [STRDCLUCON]  # 平均（API利用マニュアルの例）。高値・安値は STRDCLUCONH / STRDCLUCONL
+  - db: IR01            # 基準割引率および基準貸付利率（参考）
+    frequency: daily
+    codes: all
+  - db: IR02            # 預金種類別店頭表示金利の平均年利率等（預金βの推計）
+    frequency: monthly    # codes: all の場合、リクエストはメタデータの FREQUENCY ごとに自動で分割される
+                          # （startDate はここの frequency の形式を使う。週次等で400エラーなら start_date を個別指定）
+    codes: all
+  - db: IR03            # 定期預金の預入期間別平均金利
+    frequency: monthly
+    codes: all
+  - db: IR04            # 貸出約定平均金利（業態別・ストック/新規。貸出βの推計）
+    frequency: monthly
+    codes: all
+  # - db: CO            # 短観（業況判断DI・金融機関の貸出態度DI）。系列を選んでから有効化
+  #   frequency: quarterly
+  #   codes: []

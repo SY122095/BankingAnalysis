@@ -1,0 +1,33 @@
+# =========================================================
+# S6 各行IR資料の取得リスト
+# ---------------------------------------------------------
+# 決算説明資料・ディスクロージャー誌・第3の柱開示などのURLを1件ずつ登録する。
+# url が空の行はスキップ。保存先: data/raw/S6/{bank_id}/{fiscal_year}/
+# doc_kind の例: 決算説明資料 / ディスクロージャー誌 / 第3の柱開示 / 決算短信 / 有価証券報告書 / 自己資本比率
+#
+# 取得の優先順（要件 10.1）: まず FY2019・FY2022・FY2025 の3時点を入れ、残りは後追い。
+# =========================================================
+documents:
+  # ---------- G2 りそな（要件定義書 2.6 に記載の確認済み資料） ----------
+  - bank_id: RESONA_HD
+    fiscal_year: 2025
+    doc_kind: 有価証券報告書
+    title: りそなHD 2026年3月期 有価証券報告書
+    url: "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100YDP3.pdf"
+  - bank_id: RESONA_HD
+    fiscal_year: 2026
+    doc_kind: 自己資本比率
+    title: りそなHD 2027年3月期第1四半期末の自己資本比率（2026年8月7日公表）
+    url: "https://www2.jpx.co.jp/disc/83080/140120260806513586.pdf"
+  - bank_id: RESONA_BK
+    fiscal_year: 2025
+    doc_kind: 半期報告書
+    title: りそな銀行 半期報告書（2025年度中間）
+    url: "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100X5EJ.pdf"
+
+  # ---------- 以下、各行の資料を追加していく（例） ----------
+  # - bank_id: YOKOHAMA_BK
+  #   fiscal_year: 2025
+  #   doc_kind: 決算説明資料
+  #   title: 2026年3月期 決算説明資料
+  #   url: ""

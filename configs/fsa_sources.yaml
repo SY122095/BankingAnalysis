@@ -1,0 +1,21 @@
+# =========================================================
+# S7 金融庁資料（検証用）の取得対象
+# ファイル名は更新で変わるため、ページ内リンクから取得する
+# =========================================================
+pages:
+  ginkou_kessan:
+    description: 銀行の決算の状況（主要行等 04.xlsx・地域銀行 05.xlsx ほか）
+    page_url: "https://www.fsa.go.jp/status/ginkou_kessan/"
+    exts: [".xlsx", ".xls"]
+    href_pattern: null       # 例: "(04|05)\\.xlsx$" で主要行等・地域銀行のみに絞る
+  chusho_shihyou:
+    description: 中小・地域金融機関情報一覧（地域銀行の機関別、2026年3月末時点）
+    page_url: "https://www.fsa.go.jp/policy/chusho/shihyou.html"
+    exts: [".xlsx", ".xls"]
+    href_pattern: null
+
+files:
+  major_banks_summary_fy2025:
+    title: 主要行等の令和8年3月期決算の概要
+    url: "https://www.fsa.go.jp/news/r7/ginkou/20260610-2/01.pdf"
+    fiscal_year: 2025

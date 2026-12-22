@@ -1,0 +1,279 @@
+# =========================================================
+# 対象銀行マスタ（dim_bank の元。要件定義書 2.2 / 2.6 の MVP 17行）
+# ---------------------------------------------------------
+# - fi_code（金融機関コード4桁）は一般に公表されている統一金融機関コードを仮置きしている。
+#   【要確認】必ず全銀協の各行別表の値で確定すること（未決事項 Q1・Q7）。
+# - edinet_code は任意。EDINETコードリストを edinet_search で検索して埋める
+#   （00_data_collect.ipynb の S5 セクションで候補を表示する）。
+# - bank_type_jba は全銀協の業態区分（実ファイルで確認）、bank_type_fsa は金融庁の区分。
+# =========================================================
+banks:
+  # ---------- G1 メガバンク ----------
+  - bank_id: MUFG_BK
+    name: 三菱UFJ銀行
+    fi_code: "0005"
+    bank_type_jba: 都市銀行
+    bank_type_fsa: 主要行等
+    peer_group: G1
+    prefecture: 東京都
+    holding_company: MUFG_HD
+    capital_basis: 国際統一基準
+    edinet_code: E03533
+    edinet_search: 三菱UFJ銀行
+  - bank_id: SMBC_BK
+    name: 三井住友銀行
+    fi_code: "0009"
+    bank_type_jba: 都市銀行
+    bank_type_fsa: 主要行等
+    peer_group: G1
+    prefecture: 東京都
+    holding_company: SMFG_HD
+    capital_basis: 国際統一基準
+    edinet_code: E03617
+    edinet_search: 三井住友銀行
+  - bank_id: MIZUHO_BK
+    name: みずほ銀行
+    fi_code: "0001"
+    bank_type_jba: 都市銀行
+    bank_type_fsa: 主要行等
+    peer_group: G1
+    prefecture: 東京都
+    holding_company: MIZUHO_HD
+    capital_basis: 国際統一基準
+    edinet_code: E03532
+    edinet_search: みずほ銀行
+
+  # ---------- G2 りそな ----------
+  - bank_id: RESONA_BK
+    name: りそな銀行
+    fi_code: "0010"
+    bank_type_jba: 都市銀行
+    bank_type_fsa: 主要行等
+    peer_group: G2
+    prefecture: 大阪府
+    holding_company: RESONA_HD
+    capital_basis: 国内基準
+    edinet_code: E03538          # 要件定義書 2.6 で確認済み
+    edinet_search: りそな銀行
+  - bank_id: SAITAMA_RESONA_BK
+    name: 埼玉りそな銀行
+    fi_code: "0017"
+    bank_type_jba: 都市銀行        # 【要確認】Q7 全銀協の業態区分
+    bank_type_fsa: 地域銀行
+    peer_group: G2
+    prefecture: 埼玉県
+    holding_company: RESONA_HD
+    capital_basis: 国内基準
+    edinet_code: E03625
+    edinet_search: 埼玉りそな銀行
+
+  # ---------- G3 地方銀行 ----------
+  - bank_id: YOKOHAMA_BK
+    name: 横浜銀行
+    fi_code: "0138"
+    bank_type_jba: 地方銀行
+    bank_type_fsa: 地域銀行
+    peer_group: G3
+    prefecture: 神奈川県
+    holding_company: CONCORDIA_HD
+    capital_basis: null
+    edinet_code: E03559
+    edinet_search: 横浜銀行
+  - bank_id: CHIBA_BK
+    name: 千葉銀行
+    fi_code: "0134"
+    bank_type_jba: 地方銀行
+    bank_type_fsa: 地域銀行
+    peer_group: G3
+    prefecture: 千葉県
+    holding_company: null
+    capital_basis: null
+    edinet_code: E03556
+    edinet_search: 千葉銀行
+    planned_event: ちばFG 設立（千葉興業銀行と共同持株会社化）
+    planned_event_date: 2027-04-01
+  - bank_id: FUKUOKA_BK
+    name: 福岡銀行
+    fi_code: "0177"
+    bank_type_jba: 地方銀行
+    bank_type_fsa: 地域銀行
+    peer_group: G3
+    prefecture: 福岡県
+    holding_company: FUKUOKA_HD
+    capital_basis: null
+    edinet_code: E03591
+    edinet_search: 福岡銀行
+  - bank_id: SHIZUOKA_BK
+    name: 静岡銀行
+    fi_code: "0149"
+    bank_type_jba: 地方銀行
+    bank_type_fsa: 地域銀行
+    peer_group: G3
+    prefecture: 静岡県
+    holding_company: SHIZUOKA_HD
+    capital_basis: null
+    edinet_code: E03570
+    edinet_search: 静岡銀行
+    planned_event: 名古屋銀行と経営統合（しずおかFG）
+    planned_event_date: 2028-04-01
+  - bank_id: GUNMA_BK
+    name: 群馬銀行
+    fi_code: "0128"
+    bank_type_jba: 地方銀行
+    bank_type_fsa: 地域銀行
+    peer_group: G3
+    prefecture: 群馬県
+    holding_company: null
+    capital_basis: null
+    edinet_code: E03554
+    edinet_search: 群馬銀行
+    planned_event: 群馬新潟FG 傘下入り（第四北越FGと経営統合）
+    planned_event_date: 2027-04-01
+  - bank_id: HACHIJUNI_NAGANO
+    name: 八十二長野銀行
+    fi_code: "0143"
+    bank_type_jba: 地方銀行
+    bank_type_fsa: 地域銀行
+    peer_group: G3
+    prefecture: 長野県
+    holding_company: null
+    capital_basis: null
+    edinet_code: E03563
+    edinet_search: 八十二
+    valid_from: 2026-01-01
+    predecessor_ids: [HACHIJUNI_OLD, NAGANO_OLD]
+  - bank_id: KYOTO_BK
+    name: 京都銀行
+    fi_code: "0158"
+    bank_type_jba: 地方銀行
+    bank_type_fsa: 地域銀行
+    peer_group: G3
+    prefecture: 京都府
+    holding_company: KYOTO_HD
+    capital_basis: null
+    edinet_code: E03576
+    edinet_search: 京都銀行
+
+  # ---------- G4 第二地銀 ----------
+  - bank_id: NORTH_PACIFIC_BK
+    name: 北洋銀行
+    fi_code: "0501"
+    bank_type_jba: 第二地銀協地銀
+    bank_type_fsa: 地域銀行
+    peer_group: G4
+    prefecture: 北海道
+    holding_company: null
+    capital_basis: null
+    edinet_code: E03632
+    edinet_search: 北洋銀行
+  - bank_id: NAGOYA_BK
+    name: 名古屋銀行
+    fi_code: "0543"
+    bank_type_jba: 第二地銀協地銀
+    bank_type_fsa: 地域銀行
+    peer_group: G4
+    prefecture: 愛知県
+    holding_company: null
+    capital_basis: null
+    edinet_code: E03652
+    edinet_search: 名古屋銀行
+    planned_event: しずおかFG 傘下入り（静岡銀行と経営統合）
+    planned_event_date: 2028-04-01
+  - bank_id: TOKYO_STAR_BK
+    name: 東京スター銀行
+    fi_code: "0526"
+    bank_type_jba: 第二地銀協地銀
+    bank_type_fsa: 地域銀行
+    peer_group: G4
+    prefecture: 東京都
+    holding_company: null
+    capital_basis: null
+    edinet_code: E03619            # 非上場。EDINET提出有無は要確認（Q2）
+    edinet_search: 東京スター銀行
+
+  # ---------- G5 その他・信託 ----------
+  - bank_id: AOZORA_BK
+    name: あおぞら銀行
+    fi_code: "0398"
+    bank_type_jba: その他
+    bank_type_fsa: 主要行等
+    peer_group: G5
+    prefecture: 東京都
+    holding_company: null
+    capital_basis: 国内基準
+    edinet_code: E03531
+    edinet_search: あおぞら銀行
+  - bank_id: SMTB_BK
+    name: 三井住友信託銀行
+    fi_code: "0294"
+    bank_type_jba: 信託銀行
+    bank_type_fsa: 主要行等
+    peer_group: G5
+    prefecture: 東京都
+    holding_company: SMTG_HD
+    capital_basis: 国際統一基準
+    edinet_code: E03627
+    edinet_search: 三井住友信託銀行
+
+# 合併前の旧行（プロフォーマ系列用。全銀協データの取得対象に含める）
+predecessors:
+  - bank_id: HACHIJUNI_OLD
+    name: 八十二銀行
+    fi_code: "0143"
+    bank_type_jba: 地方銀行
+    valid_to: 2025-12-31
+    successor_id: HACHIJUNI_NAGANO
+  - bank_id: NAGANO_OLD
+    name: 長野銀行
+    fi_code: "0533"
+    bank_type_jba: 第二地銀協地銀
+    valid_to: 2025-12-31
+    successor_id: HACHIJUNI_NAGANO
+
+# L3 持株会社（EDINET で有価証券報告書を取得）
+holdings:
+  - holding_id: MUFG_HD
+    name: 三菱UFJフィナンシャル・グループ
+    peer_group: G1
+    edinet_code: E03606
+    edinet_search: 三菱ＵＦＪフィナンシャル
+  - holding_id: SMFG_HD
+    name: 三井住友フィナンシャルグループ
+    peer_group: G1
+    edinet_code: E03614
+    edinet_search: 三井住友フィナンシャルグループ
+  - holding_id: MIZUHO_HD
+    name: みずほフィナンシャルグループ
+    peer_group: G1
+    edinet_code: E03615
+    edinet_search: みずほフィナンシャルグループ
+  - holding_id: RESONA_HD
+    name: りそなホールディングス
+    peer_group: G2
+    edinet_code: E03610
+    edinet_search: りそなホールディングス
+  - holding_id: SMTG_HD
+    name: 三井住友トラストグループ
+    peer_group: G5
+    edinet_code: E03611
+    edinet_search: 三井住友トラスト
+  - holding_id: CONCORDIA_HD
+    name: コンコルディア・フィナンシャルグループ
+    peer_group: G3
+    edinet_code: E32022
+    edinet_search: コンコルディア
+  - holding_id: FUKUOKA_HD
+    name: ふくおかフィナンシャルグループ
+    peer_group: G3
+    edinet_code: E03624
+    edinet_search: ふくおかフィナンシャル
+  - holding_id: SHIZUOKA_HD
+    name: しずおかフィナンシャルグループ
+    peer_group: G3
+    edinet_code: E37777
+    edinet_search: しずおかフィナンシャル
+  - holding_id: KYOTO_HD
+    name: 京都フィナンシャルグループ
+    peer_group: G3
+    edinet_code: E38714
+    edinet_search: 京都フィナンシャル

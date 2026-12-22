@@ -1,0 +1,31 @@
+# =========================================================
+# データ取得の実行設定（00_data_collect.ipynb が読む）
+# =========================================================
+
+# ---------- S1 全銀協 全国銀行財務諸表分析 ----------
+zenginkyo:
+  index_url: "https://www.zenginkyo.or.jp/stats/year2-02/"
+  # FY2014 は FY2015 の期首残（平均残高の分母）用
+  fy_from: 2014
+  fy_to: 2025
+  # FY=本決算, H1=中間（中間は参考用。FY2026中間も H1 で取得可）
+  periods: ["FY"]
+  include_pdf: true          # 調査要項・注意事項など定義の根拠PDFも保存
+  # 一覧ページから見つからない年度ページがあれば手で追加（label, url, fiscal_year, period）
+  extra_pages: []
+  #  - {label: "2015年度決算", url: "https://www.zenginkyo.or.jp/stats/year2-02/account2015-terminal/", fiscal_year: 2015, period: FY}
+  # シート構成を確認する年度（要件 9.1：1週目に FY2015・FY2020・FY2025 を確認）
+  inspect_years: [2015, 2020, 2025]
+
+# ---------- S5 EDINET ----------
+edinet:
+  # 走査する年（ファイル日付の年）。10年より古い日付は自動で除外される
+  year_from: 2016
+  year_to: 2026
+  # 提出時期のウィンドウだけ走査して API 呼び出し回数を抑える（MM-DD）
+  windows:
+    - {start: "06-01", end: "07-15", doc_types: ["120", "130"]}   # 有価証券報告書・訂正
+    # - {start: "11-01", end: "12-31", doc_types: ["160", "170"]} # 半期報告書・訂正（必要なら有効化）
+  prefer_csv: true      # type=5（CSV）
+  also_xbrl: true       # type=1（XBRL ZIP）も保存（CSVがない書類・再解析用）
+  also_pdf: false       # type=2（PDF）

@@ -1,0 +1,75 @@
+# =========================================================
+# Japanese Banking Analytics - .gitignore
+# =========================================================
+
+# ----- 秘密情報（APIキー等）-----
+# 雛形の configs/.env.example のみコミットする
+.env
+*.env
+!.env.example
+!configs/.env.example
+
+# ----- データ -----
+# 取得データ・中間データはパイプラインで再生成できるためコミットしない
+data/raw/
+data/staging/
+data/mart/
+data/*.duckdb
+data/*.duckdb.wal
+*.duckdb
+*.duckdb.wal
+# 手入力データ（data/manual_input/）は再生成できないためコミットする
+
+# 前処理済みデータ・成果物（フォルダ構成は .gitkeep で保持）
+processed_data/*
+!processed_data/.gitkeep
+results/figures/*
+!results/figures/.gitkeep
+results/tables/*
+!results/tables/.gitkeep
+
+# モデル・大きなバイナリ
+*.pkl
+*.pickle
+*.joblib
+*.h5
+*.onnx
+*.cbm
+catboost_info/
+mlruns/
+
+# ----- 社内資料 -----
+# 社内フォーマットのテンプレートは公開リポジトリに含めない
+docs/*社内フォーマット*.pptx
+
+# ----- Python -----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ----- 仮想環境 -----
+.venv/
+venv/
+env/
+.conda/
+
+# ----- Jupyter -----
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+
+# ----- エディタ・OS -----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*

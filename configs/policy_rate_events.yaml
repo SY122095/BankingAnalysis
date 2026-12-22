@@ -1,0 +1,47 @@
+# =========================================================
+# 政策金利イベント（fact_policy_rate_event の元。手動管理）
+# ---------------------------------------------------------
+# - 2024年3月以降の全会合（据え置きを含む）を日銀公表文で確認して埋める
+#   一次ソース: https://www.boj.or.jp/mopo/mpmdeci/index.htm
+# - target_rate は小数（0.0150 = 1.50%）。誘導目標がレンジの場合は上限を入れ note に記載
+# - verified: 日銀公表文で日付・水準・URLを確認したら true にする
+# =========================================================
+events:
+  - decision_date: 2024-03-19
+    target_rate: 0.0010
+    decision: 引上げ
+    note: マイナス金利解除。誘導目標 0〜0.1%程度（上限を記載）
+    source_url: ""            # 【要確認】日銀公表文URL
+    verified: false
+  - decision_date: 2024-07-31
+    target_rate: 0.0025
+    decision: 引上げ
+    source_url: ""            # 【要確認】
+    verified: false
+  - decision_date: 2025-01-24
+    target_rate: 0.0050
+    decision: 引上げ
+    source_url: ""            # 【要確認】
+    verified: false
+  - decision_date: 2025-12-19
+    target_rate: 0.0075
+    decision: 引上げ
+    source_url: "https://www.boj.or.jp/mopo/mpmdeci/state_2025/k251219a.htm"
+    verified: false
+  # 2026年6月会合（1.0%程度へ引上げ。要件定義書では報道ベース）: 決定日と公表文URLを確認して追加
+  # - decision_date: 2026-06-XX
+  #   target_rate: 0.0100
+  #   decision: 引上げ
+  #   source_url: ""
+  #   verified: false
+  - decision_date: 2026-09-18
+    target_rate: 0.0125
+    decision: 引上げ
+    source_url: "https://www.boj.or.jp/about/press/kaiken_2026/kk260924a.pdf"
+    note: 出典は総裁記者会見。公表文URLに差し替える
+    verified: false
+  - decision_date: 2026-12-18
+    target_rate: 0.0150
+    decision: 引上げ
+    source_url: ""            # 【要確認】日銀公表文URLを登録
+    verified: false

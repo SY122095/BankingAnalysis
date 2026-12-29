@@ -1,0 +1,25 @@
+element_pattern,item_id,item_name,unit_kind,note
+^InterestIncomeOIBNK$,interest_income,資金運用収益,JPY,連結PL
+^InterestExpensesOEBNK$,interest_expense,資金調達費用,JPY,連結PL（社債・CP利息を含む総額）
+^TrustFeesBNK$,trust_fees,信託報酬,JPY,連結PL
+^FeesAndCommissionsOIBNK$,fee_income,役務取引等収益,JPY,連結PL
+^FeesAndCommissionsPaymentsOEBNK$,fee_expense,役務取引等費用,JPY,連結PL
+^TradingIncomeOIBNK$,trading_income,特定取引収益,JPY,連結PL
+^TradingExpensesOEBNK$,trading_expense,特定取引費用,JPY,連結PL
+^OtherOrdinaryIncomeOIBNK$,other_op_income,その他業務収益,JPY,連結PL
+^OtherOrdinaryExpensesOEBNK$,other_op_expense,その他業務費用,JPY,連結PL
+^GeneralAndAdministrativeExpensesOEBNK$,expenses,営業経費,JPY,連結PL（臨時処理分を含む）
+^OrdinaryIncome$,ordinary_profit,経常利益,JPY,連結PL
+^ProfitLossAttributableToOwnersOfParent$,net_income,親会社株主に帰属する当期純利益,JPY,連結PL
+^Assets$,total_assets,資産合計,JPY,連結BS
+^NetAssets$,net_assets,純資産合計,JPY,連結BS（非支配株主持分を含む）
+^ShareholdersEquity$,shareholders_equity,株主資本,JPY,連結BS
+^CashAndDueFromBanksAssetsBNK$,cash_due,現金預け金,JPY,連結BS
+^SecuritiesAssetsBNK$,securities,有価証券,JPY,連結BS
+^LoansAndBillsDiscountedAssetsBNK$,loans,貸出金,JPY,連結BS
+^DepositsLiabilitiesBNK$,deposits,預金,JPY,連結BS
+^NegotiableCertificatesOfDepositLiabilitiesBNK$,ncd,譲渡性預金,JPY,連結BS
+^NumberOfEmployees$,employees,従業員数,pure,従業員の状況（連結）
+^TotalAssetsSummaryOfBusinessResults$,s_total_assets,総資産額（主要な経営指標）,JPY,FY2014 の期首残の補完用
+^NetAssetsSummaryOfBusinessResults$,s_net_assets,純資産額（主要な経営指標）,JPY,FY2014 の期首残の補完用
+^ProfitLossAttributableToOwnersOfParentSummaryOfBusinessResults$,s_net_income,親会社株主に帰属する当期純利益（主要な経営指標）,JPY,補完用

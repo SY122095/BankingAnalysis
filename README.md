@@ -126,6 +126,7 @@ cp configs/.env.example configs/.env
 | `bank_financial_panel.parquet` | 銀行単体パネル（対象行 × FY2015〜2025） |
 | `bank_kpi_wide.parquet` | KPI（横持ち） |
 | `group_financial_panel.parquet` | 持株会社連結パネル（L3） |
+| `group_kpi_wide.parquet` | FG/HD（L3）単位の KPI（グループ × 年度） |
 | `rate_monthly.parquet` / `rate_fiscal_year.parquet` | 金利（月次・年度） |
 | `analysis_bank_year.parquet` | 分析用データセット（銀行 × 年度） |
 | `data_quality_log.parquet` | データ品質チェックの結果 |

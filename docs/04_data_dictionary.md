@@ -21,6 +21,7 @@
 | `bank_financial_panel_consolidated` | 銀行財務（連結） | 全銀協の連結表から作った財務項目 | 銀行 × 系列 × 年度 |
 | `bank_financial_panel_all` | 銀行財務（全銀行・単体） | 分析対象外も含む全銀協掲載の全銀行 | 金融機関コード × 年度 |
 | `bank_kpi_wide` | KPI | 分析用系列の KPI | 銀行 × 年度 |
+| `group_kpi_wide` | KPI（グループ連結） | FG/HD・単独上場行の連結財務諸表（有報）から計算した KPI と計算に使った項目 | グループ × 年度（FY2015〜2025） |
 | `group_financial_panel` | グループ財務（有報） | FG/HD・単独上場行の有価証券報告書の連結値 | グループ × 年度 |
 | `bank_consolidated_edinet` | グループ財務（有報） | HD傘下の銀行の有価証券報告書の値（補足） | 銀行 × 年度 |
 | `rate_monthly` | 金利 | 日銀・国債金利の月次 | 系列 × 月 |
@@ -354,3 +355,42 @@ HD傘下の銀行（例 三菱UFJ銀行）が自分で提出した有価証券�
 | `n_tables` / `n_rows` | 保存した表数・行数 | — |
 | `n_error` / `n_warn` | ERROR・WARN 件数 | — |
 | `tables` | 保存した表 | カンマ区切り |
+
+---
+
+## 13. group_kpi_wide（KPI・グループ連結）
+
+FG/HD（例 三菱UFJフィナンシャル・グループ）と単独上場行の、有価証券報告書の連結財務諸表から計算した KPI。キー：`group_id` × `fiscal_year`。
+KPI の算出式は 1章と同じだが、元の項目は**連結**の値（単体の `bank_financial_panel` とは定義が違う項目がある）。
+コア業務純益・国債等債券損益・与信関係費用が連結財務諸表に無いため、`core_roa`・`core_ohr`・`credit_cost_ratio` は無い。
+
+| 列名 | 和名 | 概要 | 算出式・出典 |
+|------|------|------|--------------|
+| `layer` | 階層 | `L3`（グループ全体） | — |
+| `group_id` | グループID | 例 MUFG_G | — |
+| `group_name` | グループ名 | 例 三菱UFJフィナンシャル・グループ | — |
+| `peer_group` | 比較グループ | 1章と同じ | — |
+| `fiscal_year` | 年度 | — | — |
+| `edinet_code` | EDINETコード | その年度に値を取った提出会社 | — |
+| `from_prior_report` | 前期値で補完 | 翌年度の有報の前期の値を使ったなら True | — |
+| `total_assets` | 資産合計（連結） | 百万円 | 有報 連結貸借対照表 |
+| `net_assets` | 純資産合計（連結） | 非支配株主持分を含む（百万円） | 同上 |
+| `shareholders_equity` | 株主資本（連結） | 百万円 | 同上 |
+| `loans` | 貸出金（連結） | 百万円 | 同上 |
+| `deposits` | 預金（連結） | 百万円 | 同上 |
+| `ncd` | 譲渡性預金（連結） | 百万円 | 同上 |
+| `securities` | 有価証券（連結） | 百万円 | 同上 |
+| `cash_due` | 現金預け金（連結） | 百万円 | 同上 |
+| `interest_income` | 資金運用収益（連結） | 百万円 | 有報 連結損益計算書 |
+| `interest_expense` | 資金調達費用（連結） | 社債・CP の利息を含む（百万円） | 同上 |
+| `nii` | 資金利益（連結） | 百万円 | `interest_income − interest_expense` |
+| `trust_fees` | 信託報酬（連結） | 百万円 | 有報 連結損益計算書 |
+| `fee_income_net` | 役務取引等利益（連結） | 百万円 | `役務取引等収益 − 役務取引等費用` |
+| `trading_profit` | 特定取引利益（連結） | 百万円 | `特定取引収益 − 特定取引費用` |
+| `other_op_profit` | その他業務利益（連結） | 百万円 | `その他業務収益 − その他業務費用` |
+| `gross_op_profit` | 連結粗利益 | 百万円 | `nii + trust_fees + fee_income_net + trading_profit + other_op_profit` |
+| `expenses` | 営業経費（連結） | 臨時処理分を含む（百万円）。単体の `expenses` とは定義が違う | 有報 連結損益計算書 |
+| `ordinary_profit` | 経常利益（連結） | 百万円 | 同上 |
+| `net_income` | 親会社株主に帰属する当期純利益 | 百万円 | 同上 |
+| `employees` | 従業員数（連結） | 有報「従業員の状況」の連結従業員数（人）。単体の `employees`（職員数）とは定義が違う | 有報 |
+| `roe` / `roe_shareholders` / `roa` / `nim_proxy` / `ohr` / `gp_per_employee` / `fee_ratio` / `ldr` / `sec_ratio` / `cash_ratio` / `deposit_growth` / `loan_growth` / `log_assets` | KPI | 算出式は 1章と同じ（上の連結項目で計算）。FY2015 は期首の残高が取れない項目があり、平均を使う KPI の一部が欠損 | 1章 |
